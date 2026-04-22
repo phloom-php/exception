@@ -1,0 +1,19 @@
+{
+  "name": "phploom/exception",
+  "description": "Exception component for PhpLoom",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "Phploom\\Exception\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Phploom\\Parser\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.3"
+  },
+  "require-dev": {}
+}
