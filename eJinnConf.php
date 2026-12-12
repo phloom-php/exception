@@ -4,24 +4,24 @@
 return [
     'author' => 'ArtisticPhoenix',
     'description' => 'eJinn The Exception Genie',
-    'package' => 'phploom',
+    'package' => 'phloom',
     'subpackage' => 'exception',
     'support' => 'https://github.com/ArtisticPhoenix/eJinn/issues',
     'version' => '3.0.0',
     'license' => 'For license information please view the LICENSE file included with this source code.',
     'reserved' => [0 => 899],
     'namespaces' => [
-        'Phploom\Exception' => [
-            'subpackage' => 'phploom/exception',
-            'buildpath' => __DIR__ . '/src',
+        'Phloom\Exception' => [
+            'subpackage' => 'phloom/exception',
+            'buildpath' => __DIR__ . '/src/Exception',
             'interfaces' => [
                 [
-                    'name'          => 'PhploomExceptionInterface',
+                    'name'          => 'PhloomExceptionInterface',
                     'description'   => 'Base Exception interface, all exceptions should inherent this interface.'
                 ]
             ],
             'implements' => [
-                '\Phploom\Exception\PhploomExceptionInterface'
+                '\Phloom\Exception\PhloomExceptionInterface'
             ],
             'exceptions' => [
                 '0' => 'UnknownException',
@@ -207,7 +207,30 @@ return [
                           Typically, this happens when a function calls another function and expects the return value to
                           be of a certain type or value, not including arithmetic or buffer related errors.',
                     'extends'       => '\UnexpectedValueException'
-                ]
+                ],
+				
+				 //5000 block extend Phloom\Parser
+				'5000' => ['name' => 'RegistrationShadowing',      'description' => 'Suspicious token registration ordering detected.',   'extends' => '\RuntimeException'],
+				'5001' => ['name' => 'FragmentConstraintViolation','description' => 'Grammar fragment contains a forbidden construct.',   'extends' => '\RuntimeException'],
+				'5102' => ['name' => 'TokenException',			'description' => 'A banned token or general token error.',   			   'extends' => '\RuntimeException'],
+				
+
+				'5100' => ['name' => 'UnexpectedTokenType',        'description' => 'Expected token type did not match.',                 'extends' => 'TokenException'],
+				'5101' => ['name' => 'QueueExhausted',             'description' => 'Queue is empty and cannot be refilled.',             'extends' => '\UnderflowException'],
+
+				'5200' => ['name' => 'LexerRegexFailure',          'description' => 'Regex execution failed during lexing.',              'extends' => '\RuntimeException'],
+				'5201' => ['name' => 'LexerZeroAdvance',           'description' => 'Lexer encountered a zero-width progress condition.', 'extends' => '\RuntimeException'],
+
+				'5300' => ['name' => 'ProgressViolation',          'description' => 'Parser/queue made no forward progress.',             'extends' => '\RuntimeException'],
+				'5301' => ['name' => 'NoParent',                   'description' => 'Parent requested where none exists.',                'extends' => '\LogicException'],
+				'5302' => ['name' => 'EmptyChildren',              'description' => 'Children requested but none are present.',           'extends' => '\UnderflowException'],
+				'5303' => ['name' => 'DoubleDispatch',             'description' => 'Branch queue dispatch called more than once.',       'extends' => '\LogicException'],
+
+				'5400' => ['name' => 'AssemblerImbalance',         'description' => 'Assembler stack depth is imbalanced.',               'extends' => '\RuntimeException'],
+
+				'5500' => ['name' => 'SourceUnreadable',           'description' => 'Source file/stream cannot be opened/read.',          'extends' => '\RuntimeException'],
+				'5501' => ['name' => 'SourceEncodingInvalid',      'description' => 'Source contains invalid/unsupported encoding.',      'extends' => '\UnexpectedValueException'],
+				'5502' => ['name' => 'BreakCharacterInvalid',      'description' => 'Break character must be single-byte UTF-8.',        'extends' => '\InvalidArgumentException'],
             ]
         ]
     ]

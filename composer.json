@@ -1,15 +1,10 @@
 {
-  "name": "phploom/exception",
-  "description": "Exception component for PhpLoom",
+  "name": "phloom/exception",
+  "description": "Exception components for PhLoom parser framework",
   "type": "library",
   "autoload": {
     "psr-4": {
-      "Phploom\\Exception\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "Phploom\\Parser\\Tests\\": "tests/"
+      "Phloom\\Exception\\": "src/Exception"
     }
   },
   "require": {
